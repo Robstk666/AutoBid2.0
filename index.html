@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AutoBid — СТО и продавцы автозапчастей конкурируют за вашу заявку</title>
+    <meta
+        content="Подайте одну заявку и получите предложения от СТО и продавцов автозапчастей вашего города. Сравните цену, сроки и выберите лучший вариант."
+        name="description" />
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="styles.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-logo">
+            <img alt="AutoBid" onerror="this.src='https://via.placeholder.com/140x50?text=AutoBid'"
+                src="assets/images/logo.png" />
+        </div>
+    </div>
+    <!-- CUSTOM CURSOR -->
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <!-- MAIN CONTENT -->
+    <div class="main-content" id="main-content">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="nav-container">
+                <a class="nav-logo" href="/">
+                    <img alt="AutoBid" onerror="this.src='https://via.placeholder.com/120x40?text=AutoBid'"
+                        src="assets/images/logo2.png" />
+                </a>
+                <div class="nav-gears">
+                    <svg class="gear-icon gear-large" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor"
+                        stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" style="opacity:0;"></path>
+                        <!-- Hidden spacer path if needed, replacing with circle/gear path below -->
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                    <svg class="gear-icon gear-small" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor"
+                        stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                </div>
+                <!-- Slide Tabs Navbar -->
+                <ul class="slide-tabs-nav">
+                    <li class="slide-tab"><a href="#pain">Проблемы</a></li>
+                    <li class="slide-tab"><a href="#solution">Решение</a></li>
+                    <li class="slide-tab"><a href="#steps">Как работает</a></li>
+                    <li class="slide-tab"><a href="#benefits">Преимущества</a></li>
+                    <li class="slide-tab"><a href="#testimonials">Отзывы</a></li>
+                    <li class="slide-cursor"></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="header-contacts">
+                        <span class="contact-phone">8 800 000 00</span>
+                        <span class="contact-hours">пн-пт 9:00-18:00</span>
+                    </div>
+                    <a class="btn-text" href="#">Войти</a>
+                    <a class="button-shine" href="#register">Создать аккаунт</a>
+                </div>
+            </div>
+        </header>
+        <!-- 1. HERO SECTION -->
+        <section class="hero" id="hero">
+            <!-- Fullscreen Video Background -->
+            <div class="hero-background">
+                <video autoplay="" class="hero-bg-video" muted="" playsinline="">
+                    <source src="assets/videos/hero-background.mp4" type="video/mp4" />
+                </video>
+            </div>
+            <div class="container">
+                <!-- Text Content -->
+                <div class="hero-text scroll-fade-in">
+                    <h1 class="hero-title">
+                        <div class="hero-logo-wrapper" id="hero-logo-wrapper" style="margin-top: 60px;">
+                            <img alt="AutoBid" class="hero-logo-large" src="assets/images/logo.png" />
+                        </div>
+                        СТО и продавцы автозапчастей конкурируют за вашу заявку
+                    </h1>
+                    <!-- SPIN BUTTON -->
+                    <a class="button-shine" href="#request" style="margin-bottom: 32px;">Получить предложения</a>
+                    <div class="hero-trust">
+                        <div class="trust-item"><svg class="check-icon" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg> Одна заявка — несколько предложений</div>
+                        <div class="trust-item"><svg class="check-icon" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg> Без звонков от автосервисов</div>
+                        <div class="trust-item"><svg class="check-icon" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg> Вы сами выбираете, кому доверить ремонт</div>
+                        <div class="trust-item"><svg class="check-icon" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg> Бесплатно для автовладельцев</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- WAVE DIVIDER -->
+        <div class="wave-divider">
+            <svg preserveaspectratio="none" viewbox="0 0 1440 100">
+                <path d="M0,50 C360,100 1080,0 1440,50 L1440,100 L0,100 Z" fill="#F3F4F6"></path>
+            </svg>
+        </div>
+        <!-- 2. REGISTRATION (Moved to Modal) -->
+        <!-- 3. PAIN POINTS SECTION -->
+        <section class="section-pain" id="pain">
+            <div class="container">
+                <h2 class="section-title scroll-fade-in">Почему ремонт автомобиля<br />всегда превращается в проблему?
+                </h2>
+                <div class="glowing-grid">
+                    <!-- Item 1: Calls -->
+                    <div class="card-3d-container scroll-slide-up delay-1">
+                        <div class="canvas">
+                            <div class="tracker tr-1"></div>
+                            <div class="tracker tr-2"></div>
+                            <div class="tracker tr-3"></div>
+                            <div class="tracker tr-4"></div>
+                            <div class="tracker tr-5"></div>
+                            <div class="tracker tr-6"></div>
+                            <div class="tracker tr-7"></div>
+                            <div class="tracker tr-8"></div>
+                            <div class="tracker tr-9"></div>
+                            <div class="tracker tr-10"></div>
+                            <div class="tracker tr-11"></div>
+                            <div class="tracker tr-12"></div>
+                            <div class="tracker tr-13"></div>
+                            <div class="tracker tr-14"></div>
+                            <div class="tracker tr-15"></div>
+                            <div class="tracker tr-16"></div>
+                            <div class="tracker tr-17"></div>
+                            <div class="tracker tr-18"></div>
+                            <div class="tracker tr-19"></div>
+                            <div class="tracker tr-20"></div>
+                            <div class="tracker tr-21"></div>
+                            <div class="tracker tr-22"></div>
+                            <div class="tracker tr-23"></div>
+                            <div class="tracker tr-24"></div>
+                            <div class="tracker tr-25"></div>
+                            <div class="card-3d">
+                                <div class="card-3d-content">
+                                    <div class="card-prompt">
+                                        <svg fill="none" height="40" stroke="currentColor" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke-width="2" style="color: #2563eb;"
+                                            viewbox="0 0 24 24" width="40" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <div class="card-title">Бесконечные звонки</div>
+                                    <div class="card-subtitle">Нужно обзванивать десятки СТО, объяснять одно <br>и то
+                                        же,
+                                        тратить часы на поиск.</div>
+                                </div>
+                                <div class="glowing-elements">
+                                    <div class="glow-1"></div>
+                                    <div class="glow-2"></div>
+                                    <div class="glow-3"></div>
+                                </div>
+                                <div class="card-particles">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="corner-elements">
+                                    <span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="card-glare"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Price -->
+                    <div class="card-3d-container scroll-slide-up delay-2">
+                        <div class="canvas">
+                            <div class="tracker tr-1"></div>
+                            <div class="tracker tr-2"></div>
+                            <div class="tracker tr-3"></div>
+                            <div class="tracker tr-4"></div>
+                            <div class="tracker tr-5"></div>
+                            <div class="tracker tr-6"></div>
+                            <div class="tracker tr-7"></div>
+                            <div class="tracker tr-8"></div>
+                            <div class="tracker tr-9"></div>
+                            <div class="tracker tr-10"></div>
+                            <div class="tracker tr-11"></div>
+                            <div class="tracker tr-12"></div>
+                            <div class="tracker tr-13"></div>
+                            <div class="tracker tr-14"></div>
+                            <div class="tracker tr-15"></div>
+                            <div class="tracker tr-16"></div>
+                            <div class="tracker tr-17"></div>
+                            <div class="tracker tr-18"></div>
+                            <div class="tracker tr-19"></div>
+                            <div class="tracker tr-20"></div>
+                            <div class="tracker tr-21"></div>
+                            <div class="tracker tr-22"></div>
+                            <div class="tracker tr-23"></div>
+                            <div class="tracker tr-24"></div>
+                            <div class="tracker tr-25"></div>
+                            <div class="card-3d">
+                                <div class="card-3d-content">
+                                    <div class="card-prompt">
+                                        <svg fill="none" height="40" stroke="currentColor" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke-width="2" style="color: #2563eb;"
+                                            viewbox="0 0 24 24" width="40" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12 2v20"></path>
+                                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="card-title">Цены <br>«с потолка»</div>
+                                    <div class="card-subtitle">Стоимость<br> называют на глаз. <br>В итоге она вырастает
+                                        в
+                                        2-3<br>
+                                        раза в процессе <br>ремонта.
+                                    </div>
+                                </div>
+                                <div class="glowing-elements">
+                                    <div class="glow-1"></div>
+                                    <div class="glow-2"></div>
+                                    <div class="glow-3"></div>
+                                </div>
+                                <div class="card-particles">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="corner-elements">
+                                    <span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="card-glare"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Services -->
+                    <div class="card-3d-container scroll-slide-up delay-3">
+                        <div class="canvas">
+                            <div class="tracker tr-1"></div>
+                            <div class="tracker tr-2"></div>
+                            <div class="tracker tr-3"></div>
+                            <div class="tracker tr-4"></div>
+                            <div class="tracker tr-5"></div>
+                            <div class="tracker tr-6"></div>
+                            <div class="tracker tr-7"></div>
+                            <div class="tracker tr-8"></div>
+                            <div class="tracker tr-9"></div>
+                            <div class="tracker tr-10"></div>
+                            <div class="tracker tr-11"></div>
+                            <div class="tracker tr-12"></div>
+                            <div class="tracker tr-13"></div>
+                            <div class="tracker tr-14"></div>
+                            <div class="tracker tr-15"></div>
+                            <div class="tracker tr-16"></div>
+                            <div class="tracker tr-17"></div>
+                            <div class="tracker tr-18"></div>
+                            <div class="tracker tr-19"></div>
+                            <div class="tracker tr-20"></div>
+                            <div class="tracker tr-21"></div>
+                            <div class="tracker tr-22"></div>
+                            <div class="tracker tr-23"></div>
+                            <div class="tracker tr-24"></div>
+                            <div class="tracker tr-25"></div>
+                            <div class="card-3d">
+                                <div class="card-3d-content">
+                                    <div class="card-prompt">
+                                        <svg fill="none" height="40" stroke="currentColor" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke-width="2" style="color: #2563eb;"
+                                            viewbox="0 0 24 24" width="40" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <div class="card-title">Навязанные <br>услуги</div>
+                                    <div class="card-subtitle">Мастера находят «новые проблемы», чтобы увеличить чек,
+                                        пользуясь вашим незнанием.</div>
+                                </div>
+                                <div class="glowing-elements">
+                                    <div class="glow-1"></div>
+                                    <div class="glow-2"></div>
+                                    <div class="glow-3"></div>
+                                </div>
+                                <div class="card-particles">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="corner-elements">
+                                    <span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="card-glare"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: Deadlines -->
+                    <div class="card-3d-container scroll-slide-up delay-4">
+                        <div class="canvas">
+                            <div class="tracker tr-1"></div>
+                            <div class="tracker tr-2"></div>
+                            <div class="tracker tr-3"></div>
+                            <div class="tracker tr-4"></div>
+                            <div class="tracker tr-5"></div>
+                            <div class="tracker tr-6"></div>
+                            <div class="tracker tr-7"></div>
+                            <div class="tracker tr-8"></div>
+                            <div class="tracker tr-9"></div>
+                            <div class="tracker tr-10"></div>
+                            <div class="tracker tr-11"></div>
+                            <div class="tracker tr-12"></div>
+                            <div class="tracker tr-13"></div>
+                            <div class="tracker tr-14"></div>
+                            <div class="tracker tr-15"></div>
+                            <div class="tracker tr-16"></div>
+                            <div class="tracker tr-17"></div>
+                            <div class="tracker tr-18"></div>
+                            <div class="tracker tr-19"></div>
+                            <div class="tracker tr-20"></div>
+                            <div class="tracker tr-21"></div>
+                            <div class="tracker tr-22"></div>
+                            <div class="tracker tr-23"></div>
+                            <div class="tracker tr-24"></div>
+                            <div class="tracker tr-25"></div>
+                            <div class="card-3d">
+                                <div class="card-3d-content">
+                                    <div class="card-prompt">
+                                        <svg fill="none" height="40" stroke="currentColor" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke-width="2" style="color: #2563eb;"
+                                            viewbox="0 0 24 24" width="40" xmlns="http://www.w3.org/2000/svg">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <polyline points="12 6 12 12 16 14"></polyline>
+                                        </svg>
+                                    </div>
+                                    <div class="card-title">Срывы сроков</div>
+                                    <div class="card-subtitle">«Завтра будет готово» превращается <br>в недели ожидания
+                                        <br>без
+                                        машины.
+                                    </div>
+                                </div>
+                                <div class="glowing-elements">
+                                    <div class="glow-1"></div>
+                                    <div class="glow-2"></div>
+                                    <div class="glow-3"></div>
+                                </div>
+                                <div class="card-particles">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="corner-elements">
+                                    <span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="card-glare"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5: Risk -->
+                    <div class="card-3d-container scroll-slide-up delay-5">
+                        <div class="canvas">
+                            <div class="tracker tr-1"></div>
+                            <div class="tracker tr-2"></div>
+                            <div class="tracker tr-3"></div>
+                            <div class="tracker tr-4"></div>
+                            <div class="tracker tr-5"></div>
+                            <div class="tracker tr-6"></div>
+                            <div class="tracker tr-7"></div>
+                            <div class="tracker tr-8"></div>
+                            <div class="tracker tr-9"></div>
+                            <div class="tracker tr-10"></div>
+                            <div class="tracker tr-11"></div>
+                            <div class="tracker tr-12"></div>
+                            <div class="tracker tr-13"></div>
+                            <div class="tracker tr-14"></div>
+                            <div class="tracker tr-15"></div>
+                            <div class="tracker tr-16"></div>
+                            <div class="tracker tr-17"></div>
+                            <div class="tracker tr-18"></div>
+                            <div class="tracker tr-19"></div>
+                            <div class="tracker tr-20"></div>
+                            <div class="tracker tr-21"></div>
+                            <div class="tracker tr-22"></div>
+                            <div class="tracker tr-23"></div>
+                            <div class="tracker tr-24"></div>
+                            <div class="tracker tr-25"></div>
+                            <div class="card-3d">
+                                <div class="card-3d-content">
+                                    <div class="card-prompt">
+                                        <svg fill="none" height="40" stroke="currentColor" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke-width="2" style="color: #2563eb;"
+                                            viewbox="0 0 24 24" width="40" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                        </svg>
+                                    </div>
+                                    <div class="card-title">Риск и недоверие</div>
+                                    <div class="card-subtitle">Страшно оставить машину в гараже <br>у незнакомцев
+                                        <br>без
+                                        гарантий <br>и договоров.
+                                    </div>
+                                </div>
+                                <div class="glowing-elements">
+                                    <div class="glow-1"></div>
+                                    <div class="glow-2"></div>
+                                    <div class="glow-3"></div>
+                                </div>
+                                <div class="card-particles">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="corner-elements">
+                                    <span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="card-glare"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="accent-phrase scroll-reveal-text"
+                    style="display: block; width: 100%; text-align: center; margin-top: 40px;">Вы тратите время, деньги
+                    и нервы —
+                    ещё до начала
+                    ремонта</p>
+            </div>
+        </section>
+        <!-- 4. SOLUTION SECTION -->
+        <section class="section-solution" id="solution">
+            <div class="container">
+                <div class="solution-grid">
+                    <div class="solution-text scroll-fade-in">
+                        <h2 class="section-title nowrap">Теперь всё наоборот</h2>
+                        <p class="solution-desc">В <span style="color: #2563eb; font-weight: 800;">AutoBid</span> вы не
+                            ищете автосервис.<br />Вы размещаете заявку —
+                            автосервисы
+                            сами предлагают<br> вам условия.</p>
+                        <div style="height: 32px;"></div>
+                        <p class="solution-desc">Вы спокойно сравниваете:</p>
+                        <div style="height: 32px;"></div>
+                        <ul class="solution-list">
+                            <li><svg class="check-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg> стоимость ремонта</li>
+                            <li><svg class="check-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg> сроки выполнения</li>
+                            <li><svg class="check-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg> рейтинги и отзывы</li>
+                        </ul>
+                        <p class="accent-phrase scroll-reveal-text" style="margin-top: 40px;"><br>И выбираете лучшее
+                            предложение.</p>
+                    </div>
+                    <!-- Car Interactive Zone (Moved from Hero) -->
+                    <div class="car-container scroll-slide-up delay-2" id="car-zone">
+                        <div class="scratch-container" id="scratch-container"
+                            style="position: relative; width: 100%; height: auto; min-height: 400px; border-radius: 20px; overflow: hidden; cursor: none;">
+                            <!-- Base Image (Damaged) -->
+                            <img alt="Do Remonta" id="car-damaged" src="assets/images/car-damaged.png"
+                                style="width: 100%; height: auto; display: block; object-fit: cover;" />
+                            <!-- Lens (Window into Fixed) -->
+                            <div id="repair-lens" style="
+                                position: absolute; 
+                                top: 0; left: 0; 
+                                width: 200px; height: 200px; 
+                                border-radius: 50%; 
+                                overflow: hidden; 
+                                display: none; 
+                                border: 3px solid rgba(255, 255, 255, 0.5); 
+                                box-shadow: 0 0 20px rgba(0,0,0,0.5);
+                                z-index: 10;
+                                pointer-events: none;
+                                background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+                            ">
+                                <!-- Overlay Image (Fixed) - Moved inversely in JS -->
+                                <img alt="Posle Remonta" id="car-fixed" src="assets/images/car-fixed.png" style="
+                                    position: absolute; 
+                                    top: 0; left: 0; 
+                                    width: auto; height: auto; 
+                                    max-width: none;
+                                " />
+                            </div>
+                            <div class="car-instructions" id="scratch-instruction"
+                                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; font-size: 24px; font-weight: bold; color: rgba(255,255,255,0.8); text-align: center; text-shadow: 0 2px 10px rgba(0,0,0,0.8); transition: opacity 0.5s;">
+                                💡 Наведите курсор, чтобы увидеть результат
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 5. HOW IT WORKS SECTION -->
+        <section class="section-steps" id="steps" style="position: relative; overflow: hidden;">
+            <!-- Floating Paths Background Removed -->
+
+            <div class="container" style="position: relative; z-index: 10;">
+                <h2 class="section-title center scroll-fade-in">Всего 4 простых шага</h2>
+                <div class="steps-grid">
+                    <!-- Step 1 -->
+                    <div class="step-card-wrapper scroll-slide-up delay-1">
+                        <div class="step-card">
+                            <div class="step-bg-glow">
+                                <div class="step-blob step-blob-1"></div>
+                                <div class="step-blob step-blob-2"></div>
+                            </div>
+                            <div class="step-number-container">
+                                <div class="step-circle-outer"></div>
+                                <div class="step-circle-inner">
+                                    <span class="step-number">1</span>
+                                </div>
+                            </div>
+                            <h3 class="step-title">Опишите повреждения</h3>
+                            <p class="step-desc">автомобиля и загрузите фото</p>
+                            <div class="step-line"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-card-wrapper scroll-slide-up delay-2">
+                        <div class="step-card">
+                            <div class="step-bg-glow">
+                                <div class="step-blob step-blob-1"></div>
+                                <div class="step-blob step-blob-2"></div>
+                            </div>
+                            <div class="step-number-container">
+                                <div class="step-circle-outer"></div>
+                                <div class="step-circle-inner">
+                                    <span class="step-number">2</span>
+                                </div>
+                            </div>
+                            <h3 class="step-title">Получите предложения</h3>
+                            <p class="step-desc">от СТО вашего города</p>
+                            <div class="step-line"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-card-wrapper scroll-slide-up delay-3">
+                        <div class="step-card">
+                            <div class="step-bg-glow">
+                                <div class="step-blob step-blob-1"></div>
+                                <div class="step-blob step-blob-2"></div>
+                            </div>
+                            <div class="step-number-container">
+                                <div class="step-circle-outer"></div>
+                                <div class="step-circle-inner">
+                                    <span class="step-number">3</span>
+                                </div>
+                            </div>
+                            <h3 class="step-title">Сравните условия</h3>
+                            <p class="step-desc">цену, сроки и рейтинг сервисов</p>
+                            <div class="step-line"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="step-card-wrapper scroll-slide-up delay-4">
+                        <div class="step-card">
+                            <div class="step-bg-glow">
+                                <div class="step-blob step-blob-1"></div>
+                                <div class="step-blob step-blob-2"></div>
+                            </div>
+                            <div class="step-number-container">
+                                <div class="step-circle-outer"></div>
+                                <div class="step-circle-inner">
+                                    <span class="step-number">4</span>
+                                </div>
+                            </div>
+                            <h3 class="step-title">Выберите лучший вариант</h3>
+                            <p class="step-desc">и свяжитесь с СТО</p>
+                            <div class="step-line"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="center-cta scroll-fade-in"
+                    style="display: flex; justify-content: center; position: relative; z-index: 20; margin-top: 40px;">
+                    <a class="button-shine" href="#request">Получить предложения</a>
+                </div>
+            </div>
+        </section>
+        <!-- 6. REQUEST FORM (Moved to Modal) -->
+        <!-- 7. NO CALLS SECTION -->
+        <section class="section-nocalls" id="nocalls">
+            <div class="container">
+                <div class="nocalls-grid">
+                    <!-- Left Column: Text with Curtain Reveal -->
+                    <div class="nocalls-text reveal-trigger">
+                        <h2 class="section-title left-align mb-32">Никаких звонков<br>и навязчивых предложений</h2>
+
+                        <div class="reveal-block delay-1">
+                            <p>Автосервисы не получают ваши контакты при подаче заявки. Они видят только описание и
+                                фотографии повреждений.</p>
+                            <div class="curtain-panel"></div>
+                        </div>
+
+                        <div class="reveal-block delay-2">
+                            <p>Контакты передаются только тому СТО,<br> которое вы выберете.</p>
+                            <div class="curtain-panel"></div>
+                        </div>
+
+                        <div style="margin-top: 24px;">
+                            <p class="accent-phrase scroll-reveal-text">Вы полностью контролируете процесс.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Visual -->
+                    <div class="nocalls-visual scroll-slide-up delay-2">
+                        <div class="visual-card-glass">
+                            <!-- Placeholder for the vertical image -->
+                            <img alt="No calls" class="nocalls-img" src="assets/img/wolf-phone.jpg">
+                            <!-- Decorative overlay -->
+                            <div class="visual-overlay"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+    </section>
+    <!-- 8. BENEFITS SECTION -->
+    <section class="section-benefits" id="benefits">
+        <!-- Background removed to match Steps section style -->
+        <div class="container" style="position: relative; z-index: 10;">
+            <h2 class="section-title center scroll-fade-in" style="margin-bottom: 4rem;">Почему AutoBid выгоднее
+                обычного поиска СТО</h2>
+            <div class="display-cards-grid">
+                <!-- Card 1 -->
+                <div class="display-card">
+                    <div>
+                        <span class="card-icon">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </span>
+                        <p class="card-title">Экономите время</p>
+                    </div>
+                    <p class="card-desc">одна заявка вместо десятков звонков</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="display-card">
+                    <div>
+                        <span class="card-icon">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2v20"></path>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </span>
+                        <p class="card-title">Экономите деньги</p>
+                    </div>
+                    <p class="card-desc">СТО и продавцы конкурируют за заказ</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="display-card">
+                    <div>
+                        <span class="card-icon">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <line x1="12" x2="12" y1="20" y2="10"></line>
+                                <line x1="18" x2="18" y1="20" y2="4"></line>
+                                <line x1="6" x2="6" y1="20" y2="16"></line>
+                            </svg>
+                        </span>
+                        <p class="card-title">Прозрачные цены</p>
+                    </div>
+                    <p class="card-desc">и реальные сроки выполнения</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="display-card">
+                    <div>
+                        <span class="card-icon">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="6"></circle>
+                                <circle cx="12" cy="12" r="2"></circle>
+                            </svg>
+                        </span>
+                        <p class="card-title">Свобода выбора</p>
+                    </div>
+                    <p class="card-desc">сами решаете, где ремонтировать</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="display-card">
+                    <div>
+                        <span class="card-icon">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg>
+                        </span>
+                        <p class="card-title">Рейтинги и отзывы</p>
+                    </div>
+                    <p class="card-desc">видите перед выбором</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="display-card">
+                    <div>
+                        <span class="card-icon">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </span>
+                        <p class="card-title">Никакого давления</p>
+                    </div>
+                    <p class="card-desc">со стороны продавцов и СТО</p>
+                </div>
+            </div>
+            <div style="width: 100%; text-align: center; margin-top: 4rem; margin-bottom: 2rem;">
+                <span class="accent-phrase scroll-reveal-text"
+                    style="display: inline-block; background: rgba(239, 246, 255, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.4); padding: 12px 32px; border-radius: 99px; color: #1e40af; font-weight: 700; box-shadow: 0 4px 15px -1px rgba(37, 99, 235, 0.15);">
+                    Вы выбираете сервис, а не наоборот.
+                </span>
+            </div>
+        </div>
+    </section>
+    <!-- 9. TRUST & SECURITY SECTION -->
+    <section class="section-security" id="security">
+        <h2 class="section-title center" style="margin-bottom: 60px;">Безопасно и прозрачно</h2>
+        <div class="container glass-container" id="glass-cards-container">
+            <div class="glass" style="--r:-15;">
+                <div class="glass-icon">
+                    <svg fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </div>
+                <div class="glass-content">
+                    <h3>Все автосервисы <br>и продавцы проходят проверку перед допуском</h3>
+                </div>
+            </div>
+            <div class="glass" style="--r:-5;">
+                <div class="glass-icon">
+                    <svg fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="glass-content">
+                    <h3>Контакты передаются только с вашего согласия</h3>
+                </div>
+            </div>
+            <div class="glass" style="--r:5;">
+                <div class="glass-icon">
+                    <svg fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <div class="glass-content">
+                    <h3>Данные защищены шифрованием SSL/TLS</h3>
+                </div>
+            </div>
+            <div class="glass" style="--r:15;">
+                <div class="glass-icon">
+                    <svg fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg">
+                        <rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <div class="glass-content">
+                    <h3>Работаем <br>в соответствии <br>с законодательством РФ</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 9.5 TESTIMONIALS SECTION -->
+    <section class="section-testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title center">Что говорят автовладельцы</h2>
+            <div class="testimonials-wrapper">
+                <!-- Column 1 -->
+                <div class="testimonials-column">
+                    <div class="testimonials-track track-down">
+                        <!-- Items inserted by JS -->
+                    </div>
+                </div>
+                <!-- Column 2 -->
+                <div class="testimonials-column">
+                    <div class="testimonials-track track-up">
+                        <!-- Items inserted by JS -->
+                    </div>
+                </div>
+                <!-- Column 3 -->
+                <div class="testimonials-column desktop-only">
+                    <div class="testimonials-track track-down">
+                        <!-- Items inserted by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 10. FAQ SECTION -->
+    <section class="section-faq" id="faq">
+        <div class="container">
+            <h2 class="section-title center scroll-fade-in">Частые вопросы</h2>
+            <div class="faq-wrapper">
+                <div class="faq-item scroll-slide-up delay-1">
+                    <button class="faq-question">
+                        Сколько это стоит?
+                        <svg class="faq-icon" fill="none" height="24" stroke="currentColor" stroke-linecap="round"
+                            stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Для автовладельцев сервис полностью бесплатен.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item scroll-slide-up delay-2">
+                    <button class="faq-question">
+                        Почему автосервисы отвечают?
+                        <svg class="faq-icon" fill="none" height="24" stroke="currentColor" stroke-linecap="round"
+                            stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Они платят за участие в заявке и заинтересованы предложить лучшие условия.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item scroll-slide-up delay-3">
+                    <button class="faq-question">
+                        Мои контакты увидят все?
+                        <svg class="faq-icon" fill="none" height="24" stroke="currentColor" stroke-linecap="round"
+                            stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Нет. Контакты получает только выбранный вами сервис.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FINAL CTA SECTION -->
+    <section class="section-final-cta" id="final-cta">
+        <div class="container scroll-fade-in" style="display: flex; flex-direction: column; align-items: center;">
+            <h2>Получите предложения на ремонт уже сегодня</h2>
+            <div class="cta-text-content time-reveal-text">Без звонков. Без давления. Бесплатно.</div>
+            <a class="button-shine" href="#request">Подать заявку на ремонт</a>
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>© 2026 AutoBid. Все права защищены.</p>
+        </div>
+    </footer>
+    </div>
+
+    <!-- Floating Request Button -->
+    <button id="floating-request-btn" class="floating-btn">
+        <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+            stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        Заявка
+    </button>
+
+    <!-- MODALS -->
+
+    <!-- Registration Modal -->
+    <div id="modal-register" class="modal-overlay">
+        <div class="modal-container register-card">
+            <button class="modal-close">&times;</button>
+            <div class="register-header">
+                <h2>Создайте аккаунт</h2>
+                <p>Чтобы получить предложения</p>
+            </div>
+            <form class="register-form aceternity-form">
+                <div class="aceternity-row">
+                    <div class="aceternity-input-container">
+                        <label class="aceternity-label" for="firstname">Имя</label>
+                        <input class="aceternity-input" id="firstname" placeholder="Иван" type="text" />
+                    </div>
+                    <div class="aceternity-input-container">
+                        <label class="aceternity-label" for="phone">Телефон</label>
+                        <input class="aceternity-input" id="phone" placeholder="+7 (999) 000-00-00" type="tel" />
+                    </div>
+                </div>
+                <div class="aceternity-row">
+                    <div class="aceternity-input-container">
+                        <label class="aceternity-label" for="email">Email</label>
+                        <input class="aceternity-input" id="email" placeholder="ivan@example.com" type="email" />
+                    </div>
+                    <div class="aceternity-input-container">
+                        <label class="aceternity-label" for="city">Город</label>
+                        <input class="aceternity-input" id="city" placeholder="Москва" type="text" />
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: center; width: 100%;">
+                    <button class="aceternity-button" type="submit">
+                        Создать аккаунт &rarr;
+                        <span class="bottom-gradient"></span>
+                        <span class="bottom-gradient-blur"></span>
+                    </button>
+                </div>
+                <div class="aceternity-divider"></div>
+                <div class="aceternity-socials">
+                    <button class="aceternity-social-btn" type="button">
+                        <svg class="h-4 w-4 text-neutral-800 dark:text-neutral-300" height="24" viewbox="0 0 24 24"
+                            width="24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                                fill="#4285F4"></path>
+                            <path
+                                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                                fill="#34A853"></path>
+                            <path
+                                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                                fill="#FBBC05"></path>
+                            <path
+                                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                                fill="#EA4335"></path>
+                        </svg>
+                        <span class="text-sm">Google</span>
+                        <span class="bottom-gradient"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Request Modal (Neumorphic Style) -->
+    <div id="modal-request" class="modal-overlay">
+        <div class="modal-container neumorphic-card">
+            <button class="modal-close">&times;</button>
+            <div class="register-header">
+                <h2 style="color: var(--text-dark);">Расскажите, что случилось с автомобилем</h2>
+            </div>
+            <form class="aceternity-form">
+                <div class="aceternity-row">
+                    <div class="aceternity-input-container">
+                        <label class="aceternity-label" for="car-model-m">Марка и модель автомобиля</label>
+                        <input class="aceternity-input neumorphic-input" id="car-model-m"
+                            placeholder="Например, Toyota Camry 2019" type="text" />
+                    </div>
+                    <div class="aceternity-input-container">
+                        <label class="aceternity-label" for="car-year-m">Год выпуска</label>
+                        <input class="aceternity-input neumorphic-input" id="car-year-m" placeholder="2018"
+                            type="text" />
+                    </div>
+                </div>
+
+                <!-- Damage Type -->
+                <div class="aceternity-row">
+                    <div class="aceternity-input-container">
+                        <label class="aceternity-label">Тип повреждений</label>
+                        <small class="form-hint-text">Отметьте всё, что требует ремонта</small>
+                        <div class="damage-checkboxes">
+                            <label class="checkbox-pill"><input type="checkbox" name="damage" value="body">
+                                Кузов</label>
+                            <label class="checkbox-pill"><input type="checkbox" name="damage" value="paint">
+                                Покраска</label>
+                            <label class="checkbox-pill"><input type="checkbox" name="damage" value="engine">
+                                Двигатель</label>
+                            <label class="checkbox-pill"><input type="checkbox" name="damage" value="suspension">
+                                Ходовая</label>
+                            <label class="checkbox-pill"><input type="checkbox" name="damage" value="glass">
+                                Стекла</label>
+                            <label class="checkbox-pill"><input type="checkbox" name="damage" value="electric">
+                                Электрика</label>
+                            <label class="checkbox-pill"><input type="checkbox" name="damage" value="other">
+                                Другое</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="aceternity-row">
+                    <div class="aceternity-input-container">
+                        <label class="aceternity-label" for="damage-desc-m">Описание повреждений</label>
+                        <textarea class="aceternity-input neumorphic-input" id="damage-desc-m"
+                            placeholder="Кратко опишите, что произошло и какие есть повреждения"
+                            style="height: 100px; padding-top: 12px;"></textarea>
+                    </div>
+                </div>
+
+                <div class="aceternity-row">
+                    <div class="aceternity-input-container">
+                        <label class="aceternity-label">Фотографии автомобиля</label>
+                        <small class="form-hint-text">Фото помогут СТО точнее рассчитать стоимость и сроки</small>
+                        <div class="file-upload-box neumorphic-input"
+                            style="text-align: center; padding: 20px; border: 2px dashed rgba(0,0,0,0.1); cursor: pointer;">
+                            <span>📷 Нажмите или перетащите фото сюда</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="aceternity-row">
+                    <div class="aceternity-input-container">
+                        <label class="aceternity-label" for="city-m">Город ремонта</label>
+                        <input class="aceternity-input neumorphic-input" id="city-m" placeholder="Москва" type="text" />
+                        <small class="form-hint-text">Мы покажем заявку только автосервисам вашего города</small>
+                    </div>
+                </div>
+
+                <button class="button-shine"
+                    style="width: 100%; border: none; margin-top: 16px; flex-direction: column; height: auto; gap: 4px; padding: 16px;"
+                    type="submit">
+                    <span>Отправить заявку</span>
+                    <span style="font-size: 0.85em; opacity: 0.9; font-weight: 500;">и получить предложения</span>
+                </button>
+                <p class="form-note" style="color: var(--text-light); text-align: center; margin-top: 12px;">Бесплатно.
+                    Контакты не передаются автосервисам.
+                </p>
+            </form>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="lottie-data.js"></script>
+    <script src="animations.js"></script>
+    <script src="cursor.js"></script>
+    <script src="scroll-stack.js"></script>
+    <script src="floating-paths.js"></script>
+    <script src="glow-cards.js"></script>
+</body>
+
+</html>

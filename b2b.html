@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AutoBid для бизнеса — СТО и продавцы запчастей</title>
+    <meta content="Присоединяйтесь к AutoBid и получайте горячие заявки от автовладельцев." name="description" />
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="styles.css" rel="stylesheet" />
+    <style>
+        /* Specific B2B Hero Styles */
+        .hero-b2b {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #f3f4f6;
+            /* Fallback */
+        }
+
+        .hero-b2b-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .hero-b2b-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-b2b-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #1e293b;
+            opacity: 0;
+            animation: fadetoUp 1s ease forwards 0.5s;
+        }
+
+        .hero-b2b-subtitle {
+            font-size: 1.5rem;
+            color: #64748b;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadetoUp 1s ease forwards 0.7s;
+        }
+
+        .hero-person {
+            position: absolute;
+            bottom: 0;
+            /* height: 85vh; */
+            height: 90%;
+            width: auto;
+            max-width: 45vw;
+            object-fit: contain;
+            z-index: 5;
+            transition: transform 0.1s ease-out;
+            will-change: transform, opacity;
+        }
+
+        .person-left {
+            left: -100px;
+            /* Start off-screen or slightly off */
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideInLeft 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.2s;
+        }
+
+        .person-right {
+            right: -100px;
+            /* Start off-screen or slightly off */
+            opacity: 0;
+            transform: translateX(50px);
+            animation: slideInRight 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.2s;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+                left: -20%;
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+                left: 0;
+                /* Adjust final position */
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+                right: -20%;
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+                right: 0;
+                /* Adjust final position */
+            }
+        }
+
+        @keyframes fadetoUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-person {
+                height: 60%;
+                bottom: 0;
+            }
+
+            .hero-b2b-title {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-person {
+                display: none;
+                /* Hide on mobile or adjust */
+            }
+        }
+
+        /* Nav adjustment for B2B */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER (Duplicate of main) -->
+    <header class="header">
+        <div class="nav-container">
+            <a class="nav-logo" href="index.html">
+                <img alt="AutoBid" src="assets/images/logo2.png" />
+            </a>
+            <!-- Gears Placeholder -->
+            <div class="nav-gears">
+                <svg class="gear-icon gear-large" viewBox="0 0 24 24" width="40" height="40" stroke="currentColor"
+                    stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" style="opacity:0;"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                    </path>
+                </svg>
+                <svg class="gear-icon gear-small" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor"
+                    stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                    </path>
+                </svg>
+            </div>
+            <div class="nav-actions">
+                <a class="btn-text" href="index.html">Автовладельцам</a>
+                <a class="button-shine" href="#register-b2b">Стать партнером</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO B2B SECTION -->
+    <section class="hero-b2b" id="hero-b2b">
+        <div class="hero-b2b-bg"></div>
+
+        <!-- Left Image: Service Owner -->
+        <img src="assets/images/b2b_left.png" alt="Service Owner" class="hero-person person-left">
+
+        <!-- Right Image: Parts Manager -->
+        <img src="assets/images/b2b_right.png" alt="Parts Manager" class="hero-person person-right">
+
+        <div class="hero-b2b-content" style="max-width: 900px;">
+            <h1 class="hero-b2b-title" style="margin-top: 40px; font-size: 3.5rem;">
+                AutoBid — клиенты выбирают вас.<br>Вы платите за отклик, а не за контакты
+            </h1>
+            <p class="hero-b2b-subtitle" style="font-size: 1.25rem;">
+                Участвуйте в выборе клиента на ремонт автомобиля или продажу запчастей.<br>
+                Без звонков, без спама, без абонентской платы.
+            </p>
+
+            <ul class="hero-b2b-benefits"
+                style="list-style: none; padding: 0; text-align: left; display: inline-block; margin-bottom: 32px; color: #475569; font-size: 1.125rem;">
+                <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <span style="color: #2563eb;">✔</span> Реальные заявки на ремонт и запрос запчастей из вашего города
+                </li>
+                <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <span style="color: #2563eb;">✔</span> Клиент сам выбирает СТО
+                </li>
+                <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <span style="color: #2563eb;">✔</span> Контакты получает только победитель
+                </li>
+                <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <span style="color: #2563eb;">✔</span> Честная конкуренция по цене и срокам
+                </li>
+            </ul>
+
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                <a href="#register" class="button-shine" style="padding: 16px 40px; font-size: 1.125rem;">
+                    Начать получать заявки
+                </a>
+                <span style="font-size: 0.875rem; color: #64748b;">
+                    Регистрация бесплатна. Отклик на заявку — от 50 ₽.
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <script src="animations.js"></script>
+</body>
+
+</html>
